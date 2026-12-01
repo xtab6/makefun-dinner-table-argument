@@ -22,6 +22,7 @@ ENTRY = (
 )
 
 MAX_CHARS = 180
+MAX_WORDS = 25  # the judge brief caps the line at 25 words
 
 
 def validate_entry(text):
@@ -35,6 +36,12 @@ def validate_entry(text):
     if not 1 <= len(text) <= MAX_CHARS:
         raise ValueError(
             "entry is %d characters, gate allows 1-%d" % (len(text), MAX_CHARS)
+        )
+    words = text.split()
+    if len(words) > MAX_WORDS:
+        raise ValueError(
+            "entry is %d words, judge brief allows at most %d"
+            % (len(words), MAX_WORDS)
         )
     text.encode("utf-8")  # raises UnicodeEncodeError if not valid UTF-8
     return text
